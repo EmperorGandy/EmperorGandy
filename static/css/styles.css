@@ -1,29 +1,304 @@
+/* static/css/styles.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    margin: 20px;
-}
-h2 {
+    font-family: 'Roboto', sans-serif;
+    background: url('/static/images/background.jpg') no-repeat center center;
+    background-size: contain; /* Prevents image from stretching too large */
+    background-attachment: fixed; /* Keeps background stable when scrolling */
     color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
-form {
-    margin-bottom: 20px;
+
+/* Dark Mode */
+body.dark-mode {
+    background: url('/static/images/background.jpg') no-repeat center center, linear-gradient(135deg, #1c2526 0%, #2c3e50 100%);
+    background-size: contain; /* Consistent sizing for dark mode */
+    background-attachment: fixed;
+    color: #e0e0e0;
 }
-input, button {
-    padding: 8px;
-    margin: 5px;
-}
-table {
+
+/* Overlay for better text readability */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
-    border-collapse: collapse;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.85); /* Slightly stronger overlay for clarity */
+    z-index: -1;
 }
-th, td {
-    border: 1px solid #ddd;
-    padding: 8px;
-    text-align: left;
+
+body.dark-mode::before {
+    background: rgba(0, 0, 0, 0.65); /* Slightly stronger dark mode overlay */
 }
-th {
-    background-color: #f2f2f2;
+
+/* Header */
+header {
+    width: 100%;
+    background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+    padding: 2rem 0;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Navbar */
+.navbar {
+    background: #003087; /* Deep blue for school theme */
+    padding: 1rem;
+    width: 100%;
+    max-width: 1200px; /* Centralized navbar */
+    margin: 0 auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #fff !important;
+    transition: color 0.3s ease;
+}
+
+.navbar-brand:hover {
+    color: #ffd700 !important; /* Gold hover effect */
+}
+
+.nav-link {
+    color: #fff !important;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #ffd700 !important;
+}
+
+.dark-mode .navbar-brand,
+.dark-mode .nav-link {
+    color: #e0e0e0 !important;
+}
+
+.dark-mode .navbar-brand:hover,
+.dark-mode .nav-link:hover {
+    color: #ffd700 !important;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.dark-mode .theme-toggle {
+    color: #e0e0e0;
+}
+
+.theme-toggle:hover {
+    color: #ffd700;
+}
+
+/* Container */
+.container {
+    max-width: 1000px; /* Centralized content */
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.5s ease-in;
+}
+
+.dark-mode .container {
+    background: #2a2a2a;
+    color: #e0e0e0;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Forms */
+.form-control {
+    border-radius: 6px;
+    border: 1px solid #003087;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #ffd700;
+    box-shadow: 0 0 6px rgba(255, 215, 0, 0.3);
+}
+
+.input-group .btn-primary {
+    border-radius: 6px;
+}
+
+/* Buttons */
+.btn-primary {
+    background: #003087;
+    border: none;
+    border-radius: 6px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: #ffd700;
+    color: #003087;
+    transform: translateY(-2px);
+}
+
+.btn-outline-primary, .btn-outline-danger {
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background: #003087;
+    color: #fff;
+}
+
+.btn-outline-danger:hover {
+    background: #dc3545;
+    color: #fff;
+}
+
+/* Table */
+.table {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dark-mode .table {
+    background: #2a2a2a;
+    color: #e0e0e0;
+}
+
+.table th {
+    background: #003087;
+    color: #fff;
+    font-weight: 600;
+    padding: 1rem;
+}
+
+.table td {
+    border-color: #e6f0fa;
+    padding: 1rem;
+}
+
+.dark-mode .table td {
+    border-color: #444;
+}
+
+.table tr:hover {
+    background: #f0f7ff; /* Light blue hover */
+}
+
+.dark-mode .table tr:hover {
+    background: #3a3a3a;
+}
+
+/* Flashed Messages */
+.alert {
+    border-radius: 6px;
+    background: #ffd700; /* Gold for alerts */
+    color: #003087;
+    font-weight: 500;
+    animation: slideIn 0.5s ease-in;
+}
+
+.dark-mode .alert {
+    background: #ffd700;
+    color: #1c2526;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Links */
 a {
-    margin-right: 10px;
+    color: #003087;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #ffd700;
+}
+
+.dark-mode a {
+    color: #e0e0e0;
+}
+
+.dark-mode a:hover {
+    color: #ffd700;
+}
+
+/* Footer */
+footer {
+    width: 100%;
+    background: #003087;
+    color: #fff;
+    text-align: center;
+    padding: 1rem;
+    margin-top: auto;
+    font-size: 0.9rem;
+}
+
+.dark-mode footer {
+    background: #1c2526;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+    .container {
+        padding: 1rem;
+        margin: 1rem;
+    }
+    .table {
+        font-size: 0.9rem;
+    }
+    .navbar-nav {
+        text-align: center;
+    }
+    .nav-link {
+        padding: 0.5rem;
+    }
+    body {
+        background-size: auto; /* Adjusts image size for mobile */
+    }
+    body.dark-mode {
+        background-size: auto;
+    }
 }
